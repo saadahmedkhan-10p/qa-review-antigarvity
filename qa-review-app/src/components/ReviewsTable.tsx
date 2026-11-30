@@ -163,22 +163,24 @@ export function ReviewsTable({ reviews, initialType = 'ALL' }: { reviews: Review
                     </h2>
                     <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
                         {/* Type Filter Toggle */}
-                        <div className="flex bg-gray-100 dark:bg-gray-700 p-1 rounded-lg">
-                            {(['ALL', 'MANUAL', 'AUTOMATION_WEB', 'AUTOMATION_MOBILE', 'API', 'DESKTOP'] as const).map((type) => (
-                                <button
-                                    key={type}
-                                    onClick={() => setActiveType(type)}
-                                    className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${activeType === type
-                                        ? 'bg-white dark:bg-gray-600 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-700'
-                                        }`}
-                                >
-                                    {type === 'AUTOMATION_WEB' ? 'WEB AUTO' :
-                                        type === 'AUTOMATION_MOBILE' ? 'MOB AUTO' :
-                                            type === 'API' ? 'API AUTO' :
-                                                type}
-                                </button>
-                            ))}
+                        <div className="overflow-x-auto pb-1 -mb-1 w-full sm:w-auto">
+                            <div className="flex bg-gray-100 dark:bg-gray-700 p-1 rounded-lg w-max">
+                                {(['ALL', 'MANUAL', 'AUTOMATION_WEB', 'AUTOMATION_MOBILE', 'API', 'DESKTOP'] as const).map((type) => (
+                                    <button
+                                        key={type}
+                                        onClick={() => setActiveType(type)}
+                                        className={`px-3 py-1 text-xs font-bold rounded-md transition-all ${activeType === type
+                                            ? 'bg-white dark:bg-gray-600 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700'
+                                            }`}
+                                    >
+                                        {type === 'AUTOMATION_WEB' ? 'WEB AUTO' :
+                                            type === 'AUTOMATION_MOBILE' ? 'MOB AUTO' :
+                                                type === 'API' ? 'API AUTO' :
+                                                    type}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
                         {/* Date Picker */}

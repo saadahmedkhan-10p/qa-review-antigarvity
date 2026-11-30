@@ -1,8 +1,8 @@
-import { TableSkeleton, CardSkeleton } from "@/components/LoadingComponents";
+﻿import { TableSkeleton, CardSkeleton } from "@/components/LoadingComponents";
 
 export default function Loading() {
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8">
             <div className="max-w-7xl mx-auto">
                 {/* Header Skeleton */}
                 <div className="mb-8 animate-pulse">
@@ -19,7 +19,7 @@ export default function Loading() {
                 </div>
 
                 {/* Charts Skeleton */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:p-8 mb-8">
                     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow animate-pulse">
                         <div className="h-6 bg-gray-300 dark:bg-gray-700 rounded w-48 mb-6"></div>
                         <div className="h-80 bg-gray-200 dark:bg-gray-700 rounded"></div>

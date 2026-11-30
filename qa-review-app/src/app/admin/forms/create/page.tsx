@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
@@ -65,7 +65,7 @@ function CreateFormContent() {
 
 export default function CreateFormPage() {
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <Suspense fallback={<div>Loading...</div>}>
                 <CreateFormContent />
             </Suspense>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Activity, Filter, Download, Search, Calendar, Trash2 } from "lucide-react";
@@ -176,7 +176,7 @@ export default function ActivityLogsPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="mb-8">

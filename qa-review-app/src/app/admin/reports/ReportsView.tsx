@@ -301,30 +301,30 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                 {/* Removed global search in favor of column search */}
 
                 {/* Stats Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
-                        <h3 className="text-gray-600 dark:text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">Total Reviews</h3>
-                        <p className="text-3xl font-bold text-gray-900 dark:text-white">{stats.totalReviews}</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-6 mb-8">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
+                        <h3 className="text-gray-600 dark:text-gray-400 text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-2 truncate">Total Reviews</h3>
+                        <p className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">{stats.totalReviews}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
-                        <h3 className="text-green-600 dark:text-green-500 text-xs font-semibold uppercase tracking-wider mb-2">On Track</h3>
-                        <p className="text-3xl font-bold text-green-800 dark:text-green-400">{stats.onTrack}</p>
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
+                        <h3 className="text-green-600 dark:text-green-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-2 truncate">On Track</h3>
+                        <p className="text-2xl sm:text-3xl font-bold text-green-800 dark:text-green-400">{stats.onTrack}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
-                        <h3 className="text-orange-600 dark:text-orange-500 text-xs font-semibold uppercase tracking-wider mb-2">Challenged</h3>
-                        <p className="text-3xl font-bold text-orange-600 dark:text-orange-400">{stats.challenged}</p>
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
+                        <h3 className="text-orange-600 dark:text-orange-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-2 truncate">Challenged</h3>
+                        <p className="text-2xl sm:text-3xl font-bold text-orange-600 dark:text-orange-400">{stats.challenged}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
-                        <h3 className="text-red-600 dark:text-red-500 text-xs font-semibold uppercase tracking-wider mb-2">Critical</h3>
-                        <p className="text-3xl font-bold text-red-800 dark:text-red-400">{stats.critical}</p>
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
+                        <h3 className="text-red-600 dark:text-red-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-2 truncate">Critical</h3>
+                        <p className="text-2xl sm:text-3xl font-bold text-red-800 dark:text-red-400">{stats.critical}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
-                        <h3 className="text-yellow-600 dark:text-yellow-500 text-xs font-semibold uppercase tracking-wider mb-2">Pending</h3>
-                        <p className="text-3xl font-bold text-yellow-800 dark:text-yellow-400">{stats.pendingReviews}</p>
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
+                        <h3 className="text-yellow-600 dark:text-yellow-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-2 truncate">Pending</h3>
+                        <p className="text-2xl sm:text-3xl font-bold text-yellow-800 dark:text-yellow-400">{stats.pendingReviews}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
-                        <h3 className="text-indigo-600 dark:text-indigo-500 text-xs font-semibold uppercase tracking-wider mb-2">Scheduled</h3>
-                        <p className="text-3xl font-bold text-indigo-800 dark:text-indigo-400">{stats.scheduledReviews}</p>
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow border border-gray-200 dark:border-gray-700 transition-all duration-200 hover:shadow-md">
+                        <h3 className="text-indigo-600 dark:text-indigo-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-2 truncate">Scheduled</h3>
+                        <p className="text-2xl sm:text-3xl font-bold text-indigo-800 dark:text-indigo-400">{stats.scheduledReviews}</p>
                     </div>
                 </div>
 
@@ -336,8 +336,8 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             <span className="w-2 h-6 bg-indigo-500 rounded-full" />
                             Review Status
                         </h3>
-                        <div className="h-[300px] w-full">
-                            <ResponsiveContainer width="100%" height="100%">
+                        <div className="h-[300px] w-full min-w-0">
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <PieChart>
                                     <Pie
                                         data={chartData}
@@ -385,8 +385,8 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             <span className="w-2 h-6 bg-green-500 rounded-full" />
                             Project Health
                         </h3>
-                        <div className="h-[300px] w-full">
-                            <ResponsiveContainer width="100%" height="100%">
+                        <div className="h-[300px] w-full min-w-0">
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <PieChart>
                                     <Pie
                                         data={healthChartData}

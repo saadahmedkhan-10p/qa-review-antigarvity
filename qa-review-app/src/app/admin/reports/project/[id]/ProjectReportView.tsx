@@ -101,7 +101,7 @@ export default function ProjectReportView({ project }: ProjectReportViewProps) {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
@@ -179,13 +179,13 @@ export default function ProjectReportView({ project }: ProjectReportViewProps) {
                     {/* Status Distribution */}
                     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Review Status Distribution</h3>
-                        <div className="h-80">
-                            <ResponsiveContainer width="100%" height="100%">
+                        <div className="h-80 w-full min-w-0">
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <PieChart>
                                     <Pie
                                         data={statusData}
-                                        cx="40%"
-                                        cy="50%"
+                                        cx="50%"
+                                        cy="45%"
                                         innerRadius={60}
                                         outerRadius={80}
                                         fill="#8884d8"
@@ -205,9 +205,9 @@ export default function ProjectReportView({ project }: ProjectReportViewProps) {
                                         }}
                                     />
                                     <Legend
-                                        verticalAlign="middle"
-                                        align="right"
-                                        layout="vertical"
+                                        verticalAlign="bottom"
+                                        align="center"
+                                        layout="horizontal"
                                         iconType="circle"
                                         formatter={(value) => {
                                             const item = statusData.find((d: any) => d.name === value);
@@ -225,8 +225,8 @@ export default function ProjectReportView({ project }: ProjectReportViewProps) {
                     {/* Reviews by Reviewer */}
                     <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Reviews by Reviewer</h3>
-                        <div className="h-80">
-                            <ResponsiveContainer width="100%" height="100%">
+                        <div className="h-80 w-full min-w-0">
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <BarChart data={reviewerData}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="#374151" opacity={0.1} />
                                     <XAxis dataKey="name" stroke="#6B7280" />

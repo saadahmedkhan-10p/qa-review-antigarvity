@@ -245,7 +245,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div ref={reportRef} className="max-w-7xl mx-auto">
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b pb-4 dark:border-gray-700 gap-3">
@@ -263,8 +263,9 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                     </div>
 
                     <div className="flex items-center gap-3 flex-wrap print:hidden ml-auto">
-                        {/* Type Filter Toggle */}
-                        <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors">
+                        {/* Type Filter Toggle — scrollable on mobile */}
+                        <div className="overflow-x-auto pb-1 -mb-1">
+                        <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                             <button
                                 onClick={() => handleTypeChange('ALL')}
                                 className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'ALL'
@@ -314,6 +315,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                                 DESKTOP
                             </button>
                         </div>
+                        </div>{/* end overflow-x-auto */}
 
                         {/* Date Picker */}
                         <MonthYearPicker
@@ -373,13 +375,13 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                     {/* Overall Status Chart */}
                     <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
                         <h3 className="text-center font-bold text-gray-700 dark:text-gray-300 mb-2">Overall Project Status</h3>
-                        <div className="h-64">
-                            <ResponsiveContainer width="100%" height="100%">
+                        <div className="h-64 sm:h-72 w-full min-w-0">
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <PieChart>
                                     <Pie
                                         data={chartData}
-                                        cx="40%"
-                                        cy="50%"
+                                        cx="50%"
+                                        cy="45%"
                                         innerRadius={60}
                                         outerRadius={80}
                                         paddingAngle={2}
@@ -403,9 +405,9 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                                         }}
                                     />
                                     <Legend
-                                        verticalAlign="middle"
-                                        align="right"
-                                        layout="vertical"
+                                        verticalAlign="bottom"
+                                        align="center"
+                                        layout="horizontal"
                                         iconType="circle"
                                         formatter={(value) => {
                                             const item = chartData.find(d => d.name === value);

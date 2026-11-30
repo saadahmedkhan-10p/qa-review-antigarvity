@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
@@ -51,7 +51,7 @@ export default function DevArchitectDashboard() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="mb-8">
@@ -60,44 +60,44 @@ export default function DevArchitectDashboard() {
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors duration-200">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow transition-colors duration-200">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">Total Reviews</p>
-                                <p className="text-3xl font-bold text-gray-900 dark:text-white mt-2">{stats.totalReviews}</p>
+                                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Total Reviews</p>
+                                <p className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mt-1 sm:mt-2">{stats.totalReviews}</p>
                             </div>
-                            <FileText className="h-12 w-12 text-teal-600 dark:text-teal-400" />
+                            <FileText className="h-8 w-8 sm:h-12 sm:w-12 text-teal-600 dark:text-teal-400" />
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors duration-200">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow transition-colors duration-200">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">Technical Reviews</p>
-                                <p className="text-3xl font-bold text-blue-600 dark:text-blue-400 mt-2">{stats.technicalReviews}</p>
+                                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Technical Reviews</p>
+                                <p className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400 mt-1 sm:mt-2">{stats.technicalReviews}</p>
                             </div>
-                            <Code2 className="h-12 w-12 text-blue-600 dark:text-blue-400" />
+                            <Code2 className="h-8 w-8 sm:h-12 sm:w-12 text-blue-600 dark:text-blue-400" />
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors duration-200">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow transition-colors duration-200">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">Architecture Issues</p>
-                                <p className="text-3xl font-bold text-orange-600 dark:text-orange-400 mt-2">{stats.architectureIssues}</p>
+                                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Architecture Issues</p>
+                                <p className="text-2xl sm:text-3xl font-bold text-orange-600 dark:text-orange-400 mt-1 sm:mt-2">{stats.architectureIssues}</p>
                             </div>
-                            <TrendingUp className="h-12 w-12 text-orange-600 dark:text-orange-400" />
+                            <TrendingUp className="h-8 w-8 sm:h-12 sm:w-12 text-orange-600 dark:text-orange-400" />
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors duration-200">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow transition-colors duration-200">
                         <div className="flex items-center justify-between">
                             <div>
-                                <p className="text-sm text-gray-600 dark:text-gray-400">Comments Provided</p>
-                                <p className="text-3xl font-bold text-green-600 dark:text-green-400 mt-2">{stats.commentsProvided}</p>
+                                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Comments Provided</p>
+                                <p className="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400 mt-1 sm:mt-2">{stats.commentsProvided}</p>
                             </div>
-                            <MessageSquare className="h-12 w-12 text-green-600 dark:text-green-400" />
+                            <MessageSquare className="h-8 w-8 sm:h-12 sm:w-12 text-green-600 dark:text-green-400" />
                         </div>
                     </div>
                 </div>

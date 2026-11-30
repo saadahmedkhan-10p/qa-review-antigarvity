@@ -1,4 +1,4 @@
-import { getContactPersonDashboardData } from "@/app/actions/contact-person";
+﻿import { getContactPersonDashboardData } from "@/app/actions/contact-person";
 import Link from "next/link";
 import { format } from "date-fns";
 import { FileText, Clock, CheckCircle } from "lucide-react";
@@ -7,7 +7,7 @@ export default async function ContactPersonDashboard() {
     const { projects, user } = await getContactPersonDashboardData();
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8">
             <div className="max-w-7xl mx-auto space-y-8">
                 {/* Header */}
                 <div className="flex justify-between items-center">

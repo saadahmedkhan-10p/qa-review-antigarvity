@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
@@ -54,7 +54,7 @@ export default function QAManagerDashboard() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header and Filter */}
                 <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
@@ -63,61 +63,63 @@ export default function QAManagerDashboard() {
                         <p className="text-gray-600 dark:text-gray-400 mt-2">Manage all QA operations and oversee review processes</p>
                     </div>
 
-                    <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors">
-                        <button
-                            onClick={() => setActiveType('ALL')}
-                            className={`px-6 py-2 text-sm font-black rounded-lg transition-all ${activeType === 'ALL'
-                                ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
-                        >
-                            ALL
-                        </button>
-                        <button
-                            onClick={() => setActiveType('MANUAL')}
-                            className={`px-6 py-2 text-sm font-black rounded-lg transition-all ${activeType === 'MANUAL'
-                                ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
-                        >
-                            MANUAL
-                        </button>
-                        <button
-                            onClick={() => setActiveType('AUTOMATION_WEB')}
-                            className={`px-6 py-2 text-sm font-black rounded-lg transition-all ${activeType === 'AUTOMATION_WEB'
-                                ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
-                        >
-                            WEB AUTO
-                        </button>
-                        <button
-                            onClick={() => setActiveType('AUTOMATION_MOBILE')}
-                            className={`px-6 py-2 text-sm font-black rounded-lg transition-all ${activeType === 'AUTOMATION_MOBILE'
-                                ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
-                        >
-                            MOB AUTO
-                        </button>
-                        <button
-                            onClick={() => setActiveType('API')}
-                            className={`px-6 py-2 text-sm font-black rounded-lg transition-all ${activeType === 'API'
-                                ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
-                        >
-                            API
-                        </button>
-                        <button
-                            onClick={() => setActiveType('DESKTOP')}
-                            className={`px-6 py-2 text-sm font-black rounded-lg transition-all ${activeType === 'DESKTOP'
-                                ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
-                        >
-                            DESKTOP
-                        </button>
+                    <div className="overflow-x-auto pb-1 -mb-1 w-full md:w-auto">
+                        <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
+                            <button
+                                onClick={() => setActiveType('ALL')}
+                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${activeType === 'ALL'
+                                    ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                            >
+                                ALL
+                            </button>
+                            <button
+                                onClick={() => setActiveType('MANUAL')}
+                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${activeType === 'MANUAL'
+                                    ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                            >
+                                MANUAL
+                            </button>
+                            <button
+                                onClick={() => setActiveType('AUTOMATION_WEB')}
+                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${activeType === 'AUTOMATION_WEB'
+                                    ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                            >
+                                WEB AUTO
+                            </button>
+                            <button
+                                onClick={() => setActiveType('AUTOMATION_MOBILE')}
+                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${activeType === 'AUTOMATION_MOBILE'
+                                    ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                            >
+                                MOB AUTO
+                            </button>
+                            <button
+                                onClick={() => setActiveType('API')}
+                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${activeType === 'API'
+                                    ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                            >
+                                API
+                            </button>
+                            <button
+                                onClick={() => setActiveType('DESKTOP')}
+                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${activeType === 'DESKTOP'
+                                    ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                            >
+                                DESKTOP
+                            </button>
+                        </div>
                     </div>
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow transition-colors duration-200">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-lg shadow transition-colors duration-200">
                         <div className="flex items-center justify-between">
                             <div>
                                 <p className="text-sm text-gray-600 dark:text-gray-400">Total Projects</p>
