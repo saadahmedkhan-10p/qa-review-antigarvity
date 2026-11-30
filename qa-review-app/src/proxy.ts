@@ -9,7 +9,19 @@ export async function proxy(request: NextRequest) {
     const isApiRoute = path.startsWith("/api");
 
     // Public paths
-    const publicPaths = ["/", "/set-password", "/forgot-password", "/documentation", "/api/auth/sso", "/api/cron"];
+    const publicPaths = [
+        "/",
+        "/set-password",
+        "/forgot-password",
+        "/documentation",
+        "/api/auth/sso",
+        "/api/cron",
+        "/api/service-worker",
+        "/manifest.json",
+        "/manifest.webmanifest",
+        "/sw.js",
+        "/offline.html",
+    ];
     const isPublicPath = publicPaths.some(publicPath => 
         path === publicPath || path.startsWith(`${publicPath}/`)
     );
@@ -97,6 +109,6 @@ export const config = {
          * - favicon.ico (favicon file)
          * - Public static assets
          */
-        '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|manifest\\.json|manifest\\.webmanifest|sw\\.js|offline\\.html|api/service-worker|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
     ],
 };
