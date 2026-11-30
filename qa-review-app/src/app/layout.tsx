@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: "QA Review App",
   description: "Quality Assurance Review & Tracking Application",
   applicationName: "QA Reviews",
-  manifest: "/manifest.webmanifest",
+  manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

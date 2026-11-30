@@ -2,7 +2,7 @@
 const CACHE_NAME = 'qa-review-v1';
 const STATIC_ASSETS = [
   '/',
-  '/manifest.webmanifest',
+  '/manifest.json',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/icons/apple-touch-icon.png',
