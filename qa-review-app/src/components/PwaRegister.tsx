@@ -1,16 +1,24 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Share, X } from "lucide-react";
+import { Download, Share, X, MoreVertical } from "lucide-react";
+
+declare global {
+  interface Window {
+    __deferredPwaPrompt?: any;
+    __triggerPwaInstall?: () => void;
+  }
+}
 
 export function PwaRegister() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showPrompt, setShowPrompt] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
-    // 1. Register Service Worker via API route (avoids reverse-proxy redirects on /sw.js)
+    // 1. Register Service Worker via API route
     if (
       typeof window !== "undefined" &&
       "serviceWorker" in navigator &&
@@ -30,40 +38,57 @@ export function PwaRegister() {
 
     // 2. Check if already running in standalone mode (already installed)
     const isRunningStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as any).standalone === true;
+      typeof window !== "undefined" &&
+      (window.matchMedia("(display-mode: standalone)").matches ||
+        (window.navigator as any).standalone === true);
 
     setIsStandalone(isRunningStandalone);
     if (isRunningStandalone) return;
 
-    // 3. Detect iOS Safari
-    const ua = window.navigator.userAgent.toLowerCase();
+    // 3. Detect device
+    const ua = typeof window !== "undefined" ? window.navigator.userAgent.toLowerCase() : "";
     const isIosDevice = /iphone|ipad|ipod/.test(ua);
     const isSafari = /safari/.test(ua) && !/chrome|crios|fxios/.test(ua);
-    setIsIOS(isIosDevice && isSafari);
+    const isAndroidDevice = /android/.test(ua);
+    const isMobile = isIosDevice || isAndroidDevice || /mobile/.test(ua);
 
-    // Check if dismissed previously within the last 7 days
-    const dismissedAt = localStorage.getItem("pwa_prompt_dismissed_at");
-    if (dismissedAt) {
-      const daysSinceDismiss = (Date.now() - parseInt(dismissedAt, 10)) / (1000 * 60 * 60 * 24);
-      if (daysSinceDismiss < 7) {
-        return;
-      }
-    }
+    setIsIOS(isIosDevice && isSafari);
+    setIsAndroid(isAndroidDevice);
 
     // 4. Listen for Chrome/Edge/Android beforeinstallprompt
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
+      window.__deferredPwaPrompt = e;
       setShowPrompt(true);
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
-    // If iOS and not standalone, show after a short delay
-    if (isIosDevice && isSafari) {
-      const timer = setTimeout(() => setShowPrompt(true), 3000);
-      return () => clearTimeout(timer);
+    // Provide a global trigger so Navbar or buttons can invoke install prompt
+    window.__triggerPwaInstall = () => {
+      setShowPrompt(true);
+    };
+
+    // Check if dismissed previously within the last 2 days
+    const dismissedAt = localStorage.getItem("pwa_prompt_dismissed_at");
+    let recentlyDismissed = false;
+    if (dismissedAt) {
+      const daysSinceDismiss = (Date.now() - parseInt(dismissedAt, 10)) / (1000 * 60 * 60 * 24);
+      if (daysSinceDismiss < 2) {
+        recentlyDismissed = true;
+      }
+    }
+
+    // Show prompt on mobile after 2.5s if not already running in standalone and not recently dismissed
+    if (isMobile && !recentlyDismissed) {
+      const timer = setTimeout(() => {
+        setShowPrompt(true);
+      }, 2500);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      };
     }
 
     return () => {
@@ -72,12 +97,15 @@ export function PwaRegister() {
   }, []);
 
   const handleInstallClick = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    console.log("[PWA] Install prompt outcome:", outcome);
-    setDeferredPrompt(null);
-    setShowPrompt(false);
+    const prompt = deferredPrompt || window.__deferredPwaPrompt;
+    if (prompt) {
+      prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      console.log("[PWA] Install prompt outcome:", outcome);
+      setDeferredPrompt(null);
+      window.__deferredPwaPrompt = null;
+      setShowPrompt(false);
+    }
   };
 
   const handleDismiss = () => {
@@ -87,26 +115,35 @@ export function PwaRegister() {
 
   if (!showPrompt || isStandalone) return null;
 
+  const promptAvailable = Boolean(deferredPrompt || window.__deferredPwaPrompt);
+
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:max-w-md z-50 animate-in slide-in-from-bottom-5 fade-in duration-300">
-      <div className="bg-slate-900/95 dark:bg-gray-800/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border border-indigo-500/30 flex items-start gap-3">
+    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-md z-50 animate-in slide-in-from-bottom-5 fade-in duration-300">
+      <div className="bg-slate-900/95 dark:bg-gray-800/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border border-indigo-500/40 flex items-start gap-3">
         <div className="p-2.5 bg-indigo-600 rounded-xl flex-shrink-0 text-white shadow-md shadow-indigo-600/30">
           <Download className="h-5 w-5" />
         </div>
         <div className="flex-1 pr-1">
           <h4 className="text-sm font-black text-white tracking-tight">Install QA Review App</h4>
-          <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
-            {isIOS ? (
-              <span>
-                Tap the <Share className="h-3.5 w-3.5 inline mx-1 text-indigo-400" /> Share button below and tap{" "}
-                <strong className="text-white">Add to Home Screen</strong>.
-              </span>
-            ) : (
-              <span>Install to your home screen for instant mobile access and offline view.</span>
-            )}
-          </p>
-          {!isIOS && deferredPrompt && (
-            <div className="mt-3 flex items-center gap-2">
+
+          {isIOS ? (
+            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+              Tap the <Share className="h-3.5 w-3.5 inline mx-1 text-indigo-400" /> Share button in Safari, then tap{" "}
+              <strong className="text-white">Add to Home Screen</strong>.
+            </p>
+          ) : promptAvailable ? (
+            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+              Install to your home screen for quick access and full mobile app experience.
+            </p>
+          ) : (
+            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+              To install: tap the browser menu <MoreVertical className="h-3.5 w-3.5 inline mx-0.5 text-indigo-400" /> (three dots at top right) and select{" "}
+              <strong className="text-white">Install app</strong> or <strong className="text-white">Add to Home screen</strong>.
+            </p>
+          )}
+
+          <div className="mt-3 flex items-center gap-2">
+            {promptAvailable && (
               <button
                 type="button"
                 onClick={handleInstallClick}
@@ -114,15 +151,15 @@ export function PwaRegister() {
               >
                 Install App
               </button>
-              <button
-                type="button"
-                onClick={handleDismiss}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg transition-colors"
-              >
-                Not Now
-              </button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              onClick={handleDismiss}
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg transition-colors"
+            >
+              {promptAvailable ? "Not Now" : "Got it"}
+            </button>
+          </div>
         </div>
         <button
           type="button"

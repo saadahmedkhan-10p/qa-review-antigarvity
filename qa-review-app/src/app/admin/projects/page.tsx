@@ -1,4 +1,4 @@
-﻿import { getProjects, getUsers, getForms, getContactPersonUsers, closeProject, reopenProject } from "@/app/actions/admin";
+import { getProjects, getUsers, getForms, getContactPersonUsers, closeProject, reopenProject } from "@/app/actions/admin";
 import { sendProjectInvites } from "@/app/actions/invite";
 import Link from "next/link";
 import { ProjectsTable } from "@/components/ProjectsTable";

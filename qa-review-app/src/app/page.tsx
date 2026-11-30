@@ -76,9 +76,9 @@ function LoginContent() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-white dark:bg-gray-900 overflow-hidden font-sans">
-      {/* Left Column: Hero Section */}
-      <div suppressHydrationWarning className="relative hidden md:flex md:w-[65%] lg:w-[70%] h-full min-h-screen bg-black items-center justify-center overflow-hidden">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-white dark:bg-gray-900 overflow-hidden font-sans">
+      {/* Left Column: Hero Section - hidden on mobile & tablets, only visible on desktop */}
+      <div suppressHydrationWarning className="relative hidden lg:flex lg:w-[60%] xl:w-[65%] h-full min-h-screen bg-black items-center justify-center overflow-hidden">
         <Image
           src={heroImg}
           alt="Digital Tree Hero"
@@ -113,7 +113,7 @@ function LoginContent() {
       </div>
 
       {/* Right Column: Login Form */}
-      <div className="flex-1 bg-[#f3f4f6] dark:bg-gray-950 flex flex-col items-center justify-center p-8 md:p-12 lg:p-16 relative">
+      <div className="w-full lg:w-[40%] xl:w-[35%] flex-1 bg-[#f3f4f6] dark:bg-gray-950 flex flex-col items-center justify-center p-6 sm:p-8 md:p-12 relative min-h-screen">
         <div className="w-full max-w-[400px]">
           {/* Header Logo & Text */}
           <div className="flex flex-col items-center mb-12">
