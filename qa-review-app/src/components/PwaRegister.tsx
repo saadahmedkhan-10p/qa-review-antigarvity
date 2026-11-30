@@ -10,11 +10,15 @@ export function PwaRegister() {
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
-    // 1. Register Service Worker
-    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
+    // 1. Register Service Worker (HTTPS only — HTTP causes redirect/security errors)
+    if (
+      typeof window !== "undefined" &&
+      "serviceWorker" in navigator &&
+      window.location.protocol === "https:"
+    ) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register("/sw.js")
+          .register("/sw.js", { scope: "/" })
           .then((registration) => {
             console.log("[PWA] Service Worker registered:", registration.scope);
           })
