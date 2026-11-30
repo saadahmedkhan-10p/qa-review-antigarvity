@@ -31,8 +31,15 @@ export async function updateReviewStatus(reviewId: string, status: string, optio
 
         const data: any = { status };
 
-        if (status === 'SCHEDULED' && options?.date) {
-            data.scheduledDate = options.date;
+        if (status === 'SCHEDULED') {
+            if (!options?.date) {
+                throw new Error("Date and time are required for scheduling a review");
+            }
+            const dateObj = new Date(options.date);
+            if (isNaN(dateObj.getTime())) {
+                throw new Error("Valid scheduled date and time are required");
+            }
+            data.scheduledDate = dateObj;
             if (options?.meetingLink !== undefined) {
                 data.meetingLink = options.meetingLink?.trim() || null;
             }

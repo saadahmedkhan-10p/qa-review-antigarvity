@@ -112,6 +112,7 @@ export const reviewSchema = z.object({
     aiAnalysis: z.string().optional().nullable(),
     scheduledDate: z.coerce.date().optional().nullable(),
     submittedDate: z.coerce.date().optional().nullable(),
+    meetingLink: z.string().optional().nullable(),
     answers: z.record(z.string(), z.any()).optional().nullable(),
 });
 

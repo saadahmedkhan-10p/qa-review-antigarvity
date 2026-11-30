@@ -14,6 +14,9 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
     const [user, setUser] = useState<any>(null);
     const [review, setReview] = useState<any>(null);
     const [answers, setAnswers] = useState<Record<string, any>>({});
+    const [scheduledDate, setScheduledDate] = useState("");
+    const [scheduledTime, setScheduledTime] = useState("");
+    const [meetingLink, setMeetingLink] = useState("");
 
     // Summary state including followUpComment
     const [summary, setSummary] = useState({
@@ -60,6 +63,24 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                         status: reviewData.status || "PENDING"
                     });
 
+                    if (reviewData.scheduledDate) {
+                        try {
+                            const d = new Date(reviewData.scheduledDate);
+                            if (!isNaN(d.getTime())) {
+                                const year = d.getFullYear();
+                                const month = String(d.getMonth() + 1).padStart(2, '0');
+                                const day = String(d.getDate()).padStart(2, '0');
+                                const hours = String(d.getHours()).padStart(2, '0');
+                                const minutes = String(d.getMinutes()).padStart(2, '0');
+                                setScheduledDate(`${year}-${month}-${day}`);
+                                setScheduledTime(`${hours}:${minutes}`);
+                            }
+                        } catch { }
+                    }
+                    if (reviewData.meetingLink) {
+                        setMeetingLink(reviewData.meetingLink);
+                    }
+
                     if (reviewData.answers) {
                         try {
                             setAnswers(typeof reviewData.answers === 'string' ? JSON.parse(reviewData.answers) : reviewData.answers);
@@ -98,8 +119,8 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
 
     let rawQuestions = [];
     try {
-        rawQuestions = typeof review.form?.questions === 'string' 
-            ? JSON.parse(review.form.questions || "[]") 
+        rawQuestions = typeof review.form?.questions === 'string'
+            ? JSON.parse(review.form.questions || "[]")
             : (review.form?.questions || []);
     } catch (e) {
         console.error("Failed to parse form questions:", e);
@@ -117,13 +138,57 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
         e.preventDefault();
 
         try {
-            const finalSummary = {
+            if (summary.status === 'SCHEDULED') {
+                if (!scheduledDate) {
+                    toast.error("Please select a date for scheduling");
+                    return;
+                }
+                if (!scheduledTime) {
+                    toast.error("Please select a time for scheduling");
+                    return;
+                }
+                const timeParts = scheduledTime.split(":");
+                if (timeParts.length < 2 || timeParts.some(p => p.trim() === '' || isNaN(Number(p)))) {
+                    toast.error("Please select a valid time for scheduling");
+                    return;
+                }
+                const [hours, minutes] = timeParts.map(Number);
+                const dateParts = scheduledDate.split("-");
+                if (dateParts.length < 3 || dateParts.some(p => p.trim() === '' || isNaN(Number(p)))) {
+                    toast.error("Please select a valid date for scheduling");
+                    return;
+                }
+                const [year, month, day] = dateParts.map(Number);
+
+                if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+                    toast.error("Please enter a valid time");
+                    return;
+                }
+
+                const schedDateObj = new Date(year, month - 1, day, hours, minutes, 0, 0);
+                if (isNaN(schedDateObj.getTime())) {
+                    toast.error("Invalid scheduled date or time");
+                    return;
+                }
+            }
+
+            const finalSummary: any = {
                 ...summary,
                 deferredReason: summary.status === 'DEFERRED' ? (summary.deferredReason || summary.followUpComment || summary.observations || null) : summary.deferredReason,
                 onHoldReason: summary.status === 'ON_HOLD' ? (summary.onHoldReason || summary.followUpComment || summary.observations || null) : summary.onHoldReason,
                 endedReason: summary.status === 'PROJECT_ENDED' ? (summary.endedReason || summary.followUpComment || summary.observations || null) : summary.endedReason,
                 notCompletedReason: summary.status === 'NOT_COMPLETED' ? (summary.notCompletedReason || summary.followUpComment || summary.observations || null) : summary.notCompletedReason,
             };
+
+            if (summary.status === 'SCHEDULED') {
+                const [hours, minutes] = scheduledTime.split(":").map(Number);
+                const [year, month, day] = scheduledDate.split("-").map(Number);
+                finalSummary.scheduledDate = new Date(year, month - 1, day, hours, minutes, 0, 0);
+                finalSummary.meetingLink = meetingLink.trim() || null;
+            } else if (['PENDING', 'DEFERRED', 'ON_HOLD', 'PROJECT_ENDED'].includes(summary.status)) {
+                finalSummary.scheduledDate = null;
+                finalSummary.meetingLink = null;
+            }
 
             await updateReview(review.id, answers, finalSummary);
             toast.success("Review updated successfully!");
@@ -136,7 +201,7 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
 
     const handleAnswerChange = (qId: string, value: any) => {
         setAnswers(prev => ({ ...prev, [qId]: value }));
-        
+
         // Sync with summary fields if these are the magic health questions
         if (qId === 'health-status') {
             setSummary(prev => ({ ...prev, healthStatus: value }));
@@ -358,6 +423,53 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                     <option value="NOT_COMPLETED">NOT COMPLETED</option>
                                 </select>
 
+                                {/* Conditional Schedule Fields */}
+                                {summary.status === 'SCHEDULED' && (
+                                    <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800 rounded-xl space-y-3 animate-in fade-in duration-200">
+                                        <div>
+                                            <label className="block text-xs font-black uppercase tracking-wider text-blue-900 dark:text-blue-200 mb-1">
+                                                Review Date <span className="text-red-500">*</span>
+                                            </label>
+                                            <input
+                                                type="date"
+                                                required
+                                                className="w-full p-3 border border-blue-300 dark:border-blue-700 bg-white dark:bg-gray-900 rounded-lg text-gray-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none"
+                                                value={scheduledDate}
+                                                onChange={(e) => setScheduledDate(e.target.value)}
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-black uppercase tracking-wider text-blue-900 dark:text-blue-200 mb-1">
+                                                Review Time (Teams / Outlook) <span className="text-red-500">*</span>
+                                            </label>
+                                            <input
+                                                type="time"
+                                                required
+                                                className="w-full p-3 border border-blue-300 dark:border-blue-700 bg-white dark:bg-gray-900 rounded-lg text-gray-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none"
+                                                value={scheduledTime}
+                                                onChange={(e) => setScheduledTime(e.target.value)}
+                                            />
+                                            {!scheduledTime && (
+                                                <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold mt-1 block">
+                                                    Time is required so the Teams Join button displays properly
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-black uppercase tracking-wider text-blue-900 dark:text-blue-200 mb-1">
+                                                Teams / Meeting Link (Optional)
+                                            </label>
+                                            <input
+                                                type="url"
+                                                placeholder="https://teams.microsoft.com/l/meetup-join/..."
+                                                className="w-full p-3 border border-blue-300 dark:border-blue-700 bg-white dark:bg-gray-900 rounded-lg text-gray-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none placeholder:text-gray-400"
+                                                value={meetingLink}
+                                                onChange={(e) => setMeetingLink(e.target.value)}
+                                            />
+                                        </div>
+                                    </div>
+                                )}
+
                                 {/* Conditional Reason Fields */}
                                 {summary.status === 'DEFERRED' && (
                                     <div className="mt-4 p-4 bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-200 dark:border-orange-800 rounded-xl space-y-2 animate-in fade-in duration-200">
@@ -445,10 +557,11 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                 value={summary.recommendedActions}
                                 onChange={(e) => setSummary(prev => ({ ...prev, recommendedActions: e.target.value }))}
                             />
-                        </div>                        {user?.roles && (user.roles.includes('ADMIN') || user.roles.includes('QA_HEAD')) && (
+                        </div>
+                        {user?.roles && (user.roles.includes('ADMIN') || user.roles.includes('QA_HEAD')) && (
                             <div>
                                 <label className="block text-sm font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3">AI Analysis (Structured)</label>
-                                
+
                                 {(() => {
                                     try {
                                         if (!summary.aiAnalysis) return null;
@@ -458,12 +571,11 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                                 <div className="mb-4 p-6 bg-indigo-50/30 dark:bg-indigo-900/20 rounded-2xl border-2 border-indigo-100 dark:border-indigo-800/50">
                                                     <div className="flex justify-between items-start mb-4">
                                                         <div className="flex items-center gap-3">
-                                                            <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
-                                                                String(analysis.riskLevel) === 'CRITICAL' ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' :
-                                                                String(analysis.riskLevel) === 'HIGH' ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300' :
-                                                                String(analysis.riskLevel) === 'MEDIUM' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' :
-                                                                'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                                                            }`}>
+                                                            <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${String(analysis.riskLevel) === 'CRITICAL' ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300' :
+                                                                    String(analysis.riskLevel) === 'HIGH' ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300' :
+                                                                        String(analysis.riskLevel) === 'MEDIUM' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' :
+                                                                            'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                                                                }`}>
                                                                 {typeof analysis.riskLevel === 'string' ? analysis.riskLevel : 'ANALYZED'} RISK
                                                             </span>
                                                             {analysis.riskScore !== undefined && (
@@ -472,7 +584,7 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                                                 </span>
                                                             )}
                                                         </div>
-                                                        <button 
+                                                        <button
                                                             type="button"
                                                             onClick={() => setSummary(prev => ({ ...prev, aiAnalysis: "" }))}
                                                             className="text-gray-400 hover:text-red-500 transition-colors"
@@ -483,13 +595,13 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                                             </svg>
                                                         </button>
                                                     </div>
-                                                    
+
                                                     <p className="text-gray-800 dark:text-gray-200 font-bold mb-4 leading-relaxed">
                                                         {(typeof analysis.summary === 'string' ? analysis.summary : JSON.stringify(analysis.summary))
                                                             .replace(/<think>[\s\S]*?(?:<\/think>|$)/gi, "")
                                                             .trim()}
                                                     </p>
-                                                    
+
                                                     {analysis.observations && Array.isArray(analysis.observations) && analysis.observations.length > 0 && (
                                                         <div className="mb-4">
                                                             <h4 className="text-[10px] font-black uppercase text-indigo-500 mb-2">Key Observations</h4>
@@ -502,7 +614,7 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                                             </ul>
                                                         </div>
                                                     )}
- 
+
                                                     {analysis.actionItems && Array.isArray(analysis.actionItems) && analysis.actionItems.length > 0 && (
                                                         <div>
                                                             <h4 className="text-[10px] font-black uppercase text-emerald-500 mb-2">Recommended Actions</h4>
@@ -523,7 +635,7 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                     }
                                     return null;
                                 })()}
- 
+
                                 <div className="relative group">
                                     <textarea
                                         rows={4}
@@ -536,7 +648,7 @@ export default function AdminReviewPage({ params }: { params: Promise<{ id: stri
                                         <span className="text-[10px] font-bold bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 px-2 py-1 rounded">RAW JSON/TEXT</span>
                                     </div>
                                 </div>
-                                
+
                                 <div className="mt-3 flex justify-end">
                                     <button
                                         type="button"

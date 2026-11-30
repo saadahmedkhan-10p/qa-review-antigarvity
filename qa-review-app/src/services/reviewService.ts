@@ -242,6 +242,10 @@ export class ReviewService {
         // Validation (partial)
         const validatedData = reviewSchema.partial().parse(data);
 
+        if (data.status === 'SCHEDULED' && (!data.scheduledDate || isNaN(new Date(data.scheduledDate).getTime()))) {
+            throw new Error("Valid scheduled date and time are required when scheduling a review");
+        }
+
         const updatePayload: any = {
             ...validatedData,
             answers: validatedData.answers ? JSON.stringify(validatedData.answers) : undefined,

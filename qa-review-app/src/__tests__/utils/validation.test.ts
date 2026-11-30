@@ -140,6 +140,50 @@ describe('Date Validation', () => {
         expect(formatted).toBeDefined();
         expect(typeof formatted).toBe('string');
     });
+
+    it('should validate scheduled review date and time parsing', () => {
+        const dateStr = '2026-12-15';
+        const timeStr = '14:30';
+
+        const [hours, minutes] = timeStr.split(':').map(Number);
+        const [year, month, day] = dateStr.split('-').map(Number);
+
+        expect(isNaN(hours)).toBe(false);
+        expect(isNaN(minutes)).toBe(false);
+        expect(isNaN(year)).toBe(false);
+        expect(isNaN(month)).toBe(false);
+        expect(isNaN(day)).toBe(false);
+
+        const scheduledDate = new Date(year, month - 1, day, hours, minutes, 0, 0);
+        expect(isNaN(scheduledDate.getTime())).toBe(false);
+        expect(scheduledDate.getFullYear()).toBe(2026);
+        expect(scheduledDate.getMonth()).toBe(11); // 0-indexed December
+        expect(scheduledDate.getDate()).toBe(15);
+        expect(scheduledDate.getHours()).toBe(14);
+        expect(scheduledDate.getMinutes()).toBe(30);
+    });
+
+    it('should reject invalid or missing time strings', () => {
+        const isValidTime = (t?: string) => {
+            if (!t || !t.trim()) return false;
+            const parts = t.split(':');
+            if (parts.length < 2) return false;
+            if (parts.some(p => p.trim() === '' || isNaN(Number(p)))) return false;
+            const [h, m] = parts.map(Number);
+            return h >= 0 && h < 24 && m >= 0 && m < 60;
+        };
+
+        expect(isValidTime('')).toBe(false);
+        expect(isValidTime('   ')).toBe(false);
+        expect(isValidTime('invalid')).toBe(false);
+        expect(isValidTime(':')).toBe(false);
+        expect(isValidTime('14:')).toBe(false);
+        expect(isValidTime(':30')).toBe(false);
+        expect(isValidTime('25:00')).toBe(false);
+        expect(isValidTime('14:60')).toBe(false);
+        expect(isValidTime('14:30')).toBe(true);
+        expect(isValidTime('09:05')).toBe(true);
+    });
 });
 
 describe('Email Validation', () => {

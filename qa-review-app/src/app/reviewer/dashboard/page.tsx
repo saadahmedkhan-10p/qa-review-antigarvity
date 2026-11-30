@@ -66,14 +66,43 @@ export default function ReviewerDashboard() {
 
         let scheduledDateObj: Date | undefined = undefined;
         if (status === 'SCHEDULED') {
-            if (!date) {
+            const currentProject = projects.find((p: any) => p.reviews?.some((r: any) => r.id === reviewId));
+            const currentReview = currentProject?.reviews?.find((r: any) => r.id === reviewId);
+
+            const finalDate = date !== undefined ? date : (currentReview?.scheduledDate ? safeFormatDate(currentReview.scheduledDate, 'yyyy-MM-dd') : "");
+            const finalTime = time !== undefined ? time : (currentReview?.scheduledDate ? safeFormatDate(currentReview.scheduledDate, 'HH:mm') : "");
+
+            if (!finalDate || !finalDate.trim()) {
                 toast.error("Please select a date for scheduling");
                 return;
             }
-            const timeStr = time || "10:00";
-            const [hours, minutes] = timeStr.split(":").map(Number);
-            const [year, month, day] = date.split("-").map(Number);
-            scheduledDateObj = new Date(year, month - 1, day, hours || 0, minutes || 0, 0, 0);
+            if (!finalTime || !finalTime.trim()) {
+                toast.error("Please select a time for scheduling");
+                return;
+            }
+            const timeParts = finalTime.split(":");
+            if (timeParts.length < 2 || timeParts.some(p => p.trim() === '' || isNaN(Number(p)))) {
+                toast.error("Please select a valid time for scheduling");
+                return;
+            }
+            const [hours, minutes] = timeParts.map(Number);
+            const dateParts = finalDate.split("-");
+            if (dateParts.length < 3 || dateParts.some(p => p.trim() === '' || isNaN(Number(p)))) {
+                toast.error("Please select a valid date for scheduling");
+                return;
+            }
+            const [year, month, day] = dateParts.map(Number);
+
+            if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+                toast.error("Please enter a valid time");
+                return;
+            }
+
+            scheduledDateObj = new Date(year, month - 1, day, hours, minutes, 0, 0);
+            if (isNaN(scheduledDateObj.getTime())) {
+                toast.error("Invalid scheduled date or time");
+                return;
+            }
         }
 
         if (['DEFERRED', 'ON_HOLD', 'PROJECT_ENDED'].includes(status) && !reason?.trim()) {
@@ -310,7 +339,23 @@ export default function ReviewerDashboard() {
                                                                 <div className="flex items-center gap-2">
                                                                     <select
                                                                         value={currentStatus}
-                                                                        onChange={(e) => handleStagedChange(review.id, { status: e.target.value })}
+                                                                        onChange={(e) => {
+                                                                            const nextStatus = e.target.value;
+                                                                            const updates: any = { status: nextStatus };
+                                                                            if (nextStatus === 'SCHEDULED') {
+                                                                                if (review.scheduledDate) {
+                                                                                    updates.date = safeFormatDate(review.scheduledDate, 'yyyy-MM-dd') || "";
+                                                                                    updates.time = safeFormatDate(review.scheduledDate, 'HH:mm') || "";
+                                                                                } else {
+                                                                                    updates.date = "";
+                                                                                    updates.time = "";
+                                                                                }
+                                                                                if (review.meetingLink) {
+                                                                                    updates.meetingLink = review.meetingLink;
+                                                                                }
+                                                                            }
+                                                                            handleStagedChange(review.id, updates);
+                                                                        }}
                                                                         className="flex-1 text-xs font-bold border-2 border-gray-300 dark:border-gray-700 rounded-xl p-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 outline-none"
                                                                     >
                                                                         <option value={isScheduled ? "SCHEDULED" : "PENDING"}>
@@ -347,22 +392,33 @@ export default function ReviewerDashboard() {
                                                             {currentStatus === 'SCHEDULED' && staged && (
                                                                 <div className="animate-in slide-in-from-top-1 fade-in duration-200 bg-blue-50/70 dark:bg-blue-900/20 p-2.5 rounded-xl border border-blue-200 dark:border-blue-900/50 space-y-2">
                                                                     <div>
-                                                                        <label className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase mb-1 block">Review Date</label>
+                                                                        <label className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase mb-1 block">
+                                                                            Review Date <span className="text-red-500">*</span>
+                                                                        </label>
                                                                         <input
                                                                             type="date"
-                                                                            value={staged.date || ""}
+                                                                            required
+                                                                            value={staged.date !== undefined ? staged.date : (review.scheduledDate ? safeFormatDate(review.scheduledDate, 'yyyy-MM-dd') || "" : "")}
                                                                             className="w-full text-xs font-bold border-2 border-blue-200 dark:border-blue-900/50 rounded-lg p-2 bg-white dark:bg-gray-900 text-blue-950 dark:text-blue-100 focus:border-blue-500 outline-none"
                                                                             onChange={(e) => handleStagedChange(review.id, { date: e.target.value })}
                                                                         />
                                                                     </div>
                                                                     <div>
-                                                                        <label className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase mb-1 block">Review Time (Teams / Outlook)</label>
+                                                                        <label className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase mb-1 block">
+                                                                            Review Time (Teams / Outlook) <span className="text-red-500">*</span>
+                                                                        </label>
                                                                         <input
                                                                             type="time"
-                                                                            value={staged.time || "10:00"}
+                                                                            required
+                                                                            value={staged.time !== undefined ? staged.time : (review.scheduledDate ? safeFormatDate(review.scheduledDate, 'HH:mm') || "" : "")}
                                                                             className="w-full text-xs font-bold border-2 border-blue-200 dark:border-blue-900/50 rounded-lg p-2 bg-white dark:bg-gray-900 text-blue-950 dark:text-blue-100 focus:border-blue-500 outline-none"
                                                                             onChange={(e) => handleStagedChange(review.id, { time: e.target.value })}
                                                                         />
+                                                                        {!(staged.time !== undefined ? staged.time : (review.scheduledDate ? safeFormatDate(review.scheduledDate, 'HH:mm') : "")) && (
+                                                                            <span className="text-[10px] text-amber-600 dark:text-amber-400 font-semibold mt-1 block">
+                                                                                Time is required so the Teams Join button displays properly
+                                                                            </span>
+                                                                        )}
                                                                     </div>
                                                                     <div>
                                                                         <label className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase mb-1 flex items-center justify-between">
