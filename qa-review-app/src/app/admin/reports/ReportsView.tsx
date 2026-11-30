@@ -215,14 +215,15 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8 transition-colors duration-200">
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8">
-                    <div className="flex items-center gap-4 flex-wrap">
-                        <h1 className="text-3xl font-bold text-gray-800 dark:text-white shrink-0 mr-2">{pageTitle}</h1>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <h1 className="text-3xl font-bold text-gray-800 dark:text-white shrink-0">{pageTitle}</h1>
 
-                        {/* Filter Type Group */}
-                        <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors shrink-0">
+                        {/* Filter Type Group — horizontally scrollable on mobile */}
+                        <div className="overflow-x-auto pb-1 -mb-1">
+                        <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                             <button
                                 onClick={() => handleTypeChange('ALL')}
                                 className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'ALL'
@@ -272,9 +273,10 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                                 DESKTOP
                             </button>
                         </div>
+                        </div>{/* end overflow-x-auto */}
                     </div>
 
-                    <div className="flex items-center gap-4 shrink-0">
+                    <div className="flex items-center gap-4 shrink-0 flex-wrap">
                         <MonthYearPicker
                             selectedMonth={selectedMonth}
                             selectedYear={selectedYear}
@@ -339,8 +341,8 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                                 <PieChart>
                                     <Pie
                                         data={chartData}
-                                        cx="40%"
-                                        cy="50%"
+                                        cx="50%"
+                                        cy="45%"
                                         innerRadius={60}
                                         outerRadius={80}
                                         paddingAngle={5}
@@ -360,9 +362,9 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                                         }}
                                     />
                                     <Legend
-                                        verticalAlign="middle"
-                                        align="right"
-                                        layout="vertical"
+                                        verticalAlign="bottom"
+                                        align="center"
+                                        layout="horizontal"
                                         iconType="circle"
                                         formatter={(value) => {
                                             const item = chartData.find(d => d.name === value);
@@ -388,8 +390,8 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                                 <PieChart>
                                     <Pie
                                         data={healthChartData}
-                                        cx="40%"
-                                        cy="50%"
+                                        cx="50%"
+                                        cy="45%"
                                         innerRadius={60}
                                         outerRadius={80}
                                         paddingAngle={5}
@@ -409,9 +411,9 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                                         }}
                                     />
                                     <Legend
-                                        verticalAlign="middle"
-                                        align="right"
-                                        layout="vertical"
+                                        verticalAlign="bottom"
+                                        align="center"
+                                        layout="horizontal"
                                         iconType="circle"
                                         formatter={(value) => {
                                             const item = healthChartData.find(d => d.name === value);
