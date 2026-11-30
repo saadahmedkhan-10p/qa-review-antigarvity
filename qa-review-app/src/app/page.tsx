@@ -219,7 +219,7 @@ function LoginContent() {
         {/* Subtle decorative elements for the right panel */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-blue-100 dark:bg-blue-900/10 rounded-full blur-3xl -z-10 -mr-16 -mt-16" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-gray-200 dark:bg-gray-800/10 rounded-full blur-3xl -z-10 -ml-24 -mb-24" />
-        
+
         {/* Footer Links */}
         <div className="absolute bottom-4 w-full flex justify-center gap-6 text-xs text-gray-500 font-medium">
           <Link href="/documentation" className="hover:text-blue-600 transition-colors">Documentation</Link>
