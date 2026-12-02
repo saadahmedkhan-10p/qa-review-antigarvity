@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
@@ -54,13 +54,13 @@ export default function PMDashboard() {
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header and Filter */}
-                <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div className="mb-8 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6">
                     <div>
                         <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Project Manager Dashboard</h1>
                         <p className="text-gray-600 dark:text-gray-400 mt-2">View project reviews and provide feedback</p>
                     </div>
 
-                    <div className="overflow-x-auto pb-1 -mb-1 w-full md:w-auto">
+                    <div className="overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden w-full lg:w-auto">
                         <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                             <button
                                 onClick={() => setActiveType('ALL')}

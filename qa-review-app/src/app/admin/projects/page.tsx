@@ -80,14 +80,14 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-6xl mx-auto">
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-                    <h1 className="text-3xl font-bold text-gray-800 dark:text-white">{pageTitle}</h1>
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8 gap-4">
+                    <h1 className="text-3xl font-bold text-gray-800 dark:text-white shrink-0">{pageTitle}</h1>
 
-                    <div className="overflow-x-auto pb-1 -mb-1 w-full md:w-auto">
+                    <div className="overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden w-full lg:w-auto">
                         <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                             <Link
                                 href="/admin/projects?type=ALL"
-                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${typeFilter === 'ALL'
+                                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm font-black rounded-lg transition-all whitespace-nowrap ${typeFilter === 'ALL'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -95,7 +95,7 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
                             </Link>
                             <Link
                                 href="/admin/projects?type=MANUAL"
-                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${typeFilter === 'MANUAL'
+                                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm font-black rounded-lg transition-all whitespace-nowrap ${typeFilter === 'MANUAL'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -103,7 +103,7 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
                             </Link>
                             <Link
                                 href="/admin/projects?type=AUTOMATION_WEB"
-                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${typeFilter === 'AUTOMATION_WEB'
+                                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm font-black rounded-lg transition-all whitespace-nowrap ${typeFilter === 'AUTOMATION_WEB'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -111,7 +111,7 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
                             </Link>
                             <Link
                                 href="/admin/projects?type=AUTOMATION_MOBILE"
-                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${typeFilter === 'AUTOMATION_MOBILE'
+                                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm font-black rounded-lg transition-all whitespace-nowrap ${typeFilter === 'AUTOMATION_MOBILE'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -119,7 +119,7 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
                             </Link>
                             <Link
                                 href="/admin/projects?type=API"
-                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${typeFilter === 'API'
+                                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm font-black rounded-lg transition-all whitespace-nowrap ${typeFilter === 'API'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -127,7 +127,7 @@ export default async function AdminProjectsPage({ searchParams }: PageProps) {
                             </Link>
                             <Link
                                 href="/admin/projects?type=DESKTOP"
-                                className={`px-4 sm:px-6 py-2 text-xs sm:text-sm font-black rounded-lg transition-all ${typeFilter === 'DESKTOP'
+                                className={`px-3 sm:px-5 py-2 text-xs sm:text-sm font-black rounded-lg transition-all whitespace-nowrap ${typeFilter === 'DESKTOP'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >

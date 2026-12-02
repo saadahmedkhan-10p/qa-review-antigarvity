@@ -217,16 +217,16 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex flex-col xl:flex-row xl:items-center xl:flex-wrap justify-between gap-4 mb-8">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0 max-w-full">
                         <h1 className="text-3xl font-bold text-gray-800 dark:text-white shrink-0">{pageTitle}</h1>
 
                         {/* Filter Type Group — horizontally scrollable on mobile */}
-                        <div className="overflow-x-auto pb-1 -mb-1">
+                        <div className="overflow-x-auto sm:overflow-visible max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                             <button
                                 onClick={() => handleTypeChange('ALL')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'ALL'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'ALL'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -234,7 +234,7 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             </button>
                             <button
                                 onClick={() => handleTypeChange('MANUAL')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'MANUAL'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'MANUAL'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -242,7 +242,7 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             </button>
                             <button
                                 onClick={() => handleTypeChange('AUTOMATION_WEB')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'AUTOMATION_WEB'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'AUTOMATION_WEB'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -250,7 +250,7 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             </button>
                             <button
                                 onClick={() => handleTypeChange('AUTOMATION_MOBILE')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'AUTOMATION_MOBILE'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'AUTOMATION_MOBILE'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -258,7 +258,7 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             </button>
                             <button
                                 onClick={() => handleTypeChange('API')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'API'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'API'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -266,7 +266,7 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                             </button>
                             <button
                                 onClick={() => handleTypeChange('DESKTOP')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'DESKTOP'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'DESKTOP'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -331,20 +331,20 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                 {/* Charts Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
                     {/* Review Status Distribution */}
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700">
                         <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
                             <span className="w-2 h-6 bg-indigo-500 rounded-full" />
                             Review Status
                         </h3>
-                        <div className="h-[300px] w-full min-w-0">
+                        <div className="h-[320px] sm:h-[300px] w-full min-w-0">
                             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <PieChart>
                                     <Pie
                                         data={chartData}
                                         cx="50%"
-                                        cy="45%"
-                                        innerRadius={60}
-                                        outerRadius={80}
+                                        cy="40%"
+                                        innerRadius={55}
+                                        outerRadius={75}
                                         paddingAngle={5}
                                         dataKey="value"
                                     >
@@ -380,20 +380,20 @@ export function ReportsView({ reviews, pageTitle, typeFilter, initialMonth, init
                     </div>
 
                     {/* Project Health Distribution */}
-                    <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden relative">
+                    <div className="bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700">
                         <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
                             <span className="w-2 h-6 bg-green-500 rounded-full" />
                             Project Health
                         </h3>
-                        <div className="h-[300px] w-full min-w-0">
+                        <div className="h-[320px] sm:h-[300px] w-full min-w-0">
                             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                                 <PieChart>
                                     <Pie
                                         data={healthChartData}
                                         cx="50%"
-                                        cy="45%"
-                                        innerRadius={60}
-                                        outerRadius={80}
+                                        cy="40%"
+                                        innerRadius={55}
+                                        outerRadius={75}
                                         paddingAngle={5}
                                         dataKey="value"
                                     >

@@ -55,19 +55,24 @@ export function PwaRegister() {
     setIsIOS(isIosDevice && isSafari);
     setIsAndroid(isAndroidDevice);
 
-    // 4. Listen for Chrome/Edge/Android beforeinstallprompt
+    // 4. Listen for Chrome/Edge/Android beforeinstallprompt (only show popup on mobile)
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e);
       window.__deferredPwaPrompt = e;
-      setShowPrompt(true);
+      // Only show popup automatically on mobile; on desktop, let the user trigger it via browser UI
+      if (isMobile) {
+        setShowPrompt(true);
+      }
     };
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
-    // Provide a global trigger so Navbar or buttons can invoke install prompt
+    // Provide a global trigger so Navbar or buttons can invoke install prompt (mobile only)
     window.__triggerPwaInstall = () => {
-      setShowPrompt(true);
+      if (isMobile) {
+        setShowPrompt(true);
+      }
     };
 
     // Check if dismissed previously within the last 2 days

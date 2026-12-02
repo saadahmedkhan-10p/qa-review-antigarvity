@@ -127,14 +127,14 @@ export default function DirectorDashboard() {
         <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-4 sm:p-8 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
                 {/* Header and Filter */}
-                <div className="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                     <div>
                         <h1 className="text-3xl font-bold text-gray-800 dark:text-white">Director Dashboard</h1>
                         <p className="text-gray-600 dark:text-gray-400 mt-2">Executive overview of QA operations</p>
                     </div>
 
-                    <div className="flex items-center gap-4 flex-wrap w-full md:w-auto">
-                        <div className="overflow-x-auto pb-1 -mb-1 w-full sm:w-auto">
+                    <div className="flex items-center gap-4 flex-wrap w-full lg:w-auto">
+                        <div className="overflow-x-auto sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden w-full sm:w-auto">
                             <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                                 <button
                                     onClick={() => setActiveType('ALL')}

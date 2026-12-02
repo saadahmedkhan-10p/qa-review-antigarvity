@@ -262,13 +262,13 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                         </h1>
                     </div>
 
-                    <div className="flex items-center gap-3 flex-wrap print:hidden ml-auto">
+                    <div className="flex items-center gap-3 flex-wrap print:hidden ml-auto max-w-full">
                         {/* Type Filter Toggle — scrollable on mobile */}
-                        <div className="overflow-x-auto pb-1 -mb-1">
+                        <div className="overflow-x-auto sm:overflow-visible max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         <div className="flex bg-gray-200 dark:bg-gray-800 p-1 rounded-xl shadow-inner transition-colors w-max">
                             <button
                                 onClick={() => handleTypeChange('ALL')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'ALL'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'ALL'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -276,7 +276,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                             </button>
                             <button
                                 onClick={() => handleTypeChange('MANUAL')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'MANUAL'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'MANUAL'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -284,7 +284,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                             </button>
                             <button
                                 onClick={() => handleTypeChange('AUTOMATION_WEB')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'AUTOMATION_WEB'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'AUTOMATION_WEB'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -292,7 +292,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                             </button>
                             <button
                                 onClick={() => handleTypeChange('AUTOMATION_MOBILE')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'AUTOMATION_MOBILE'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'AUTOMATION_MOBILE'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -300,7 +300,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                             </button>
                             <button
                                 onClick={() => handleTypeChange('API')}
-                                className={`px-4 py-1.5 text-[10px] font-black rounded-lg transition-all ${activeType === 'API'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'API'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -308,7 +308,7 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                             </button>
                             <button
                                 onClick={() => handleTypeChange('DESKTOP')}
-                                className={`px-4 py-1.5 text-xs font-black rounded-lg transition-all ${activeType === 'DESKTOP'
+                                className={`px-3 py-1.5 text-xs font-black rounded-lg transition-all whitespace-nowrap ${activeType === 'DESKTOP'
                                     ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                             >
@@ -381,9 +381,9 @@ export default function MonthlyReportView({ reviews }: MonthlyReportViewProps) {
                                     <Pie
                                         data={chartData}
                                         cx="50%"
-                                        cy="45%"
-                                        innerRadius={60}
-                                        outerRadius={80}
+                                        cy="40%"
+                                        innerRadius={55}
+                                        outerRadius={75}
                                         paddingAngle={2}
                                         dataKey="value"
                                     >
