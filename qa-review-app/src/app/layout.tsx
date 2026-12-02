@@ -7,6 +7,7 @@ import { Toaster } from "react-hot-toast";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ChatBot } from "@/components/ChatBot";
 import { PwaRegister } from "@/components/PwaRegister";
+import { MobileQuickNav } from "@/components/MobileQuickNav";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -91,6 +92,7 @@ export default function RootLayout({
               }}
             />
             <ChatBot />
+            <MobileQuickNav />
             <PwaRegister />
           </ThemeProvider>
         </AuthProvider>

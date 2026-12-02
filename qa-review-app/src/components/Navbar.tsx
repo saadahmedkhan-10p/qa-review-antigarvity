@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationBell } from "@/components/NotificationBell";
 import { Role, getRoleLabel, canViewReports, getDashboardPath, ROLE_CONFIG } from "@/types/roles";
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Menu, X, Smartphone } from "lucide-react";
+import { ChevronDown, Menu, X, Smartphone, ArrowLeft } from "lucide-react";
 
 interface NavDropdownProps {
     label: string;
@@ -94,11 +94,26 @@ function MobileNavLink({ href, isActive, onClick, children }: { href: string; is
 export default function Navbar() {
     const { user, logout, isAdmin, isManagement, isExecutive, isReviewStaff } = useAuth();
     const pathname = usePathname();
+    const router = useRouter();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    useEffect(() => {
+        setMobileMenuOpen(false);
+    }, [pathname]);
 
     if (!user || pathname === "/") return null;
 
     const roles = Array.isArray(user.roles) ? user.roles : [];
+    const dashboardPath = getDashboardPath(roles);
+    const showMobileBack = pathname !== dashboardPath && pathname !== "/dashboard";
+
+    const handleMobileBack = () => {
+        if (typeof window !== "undefined" && window.history.length > 1) {
+            router.back();
+        } else {
+            router.push(dashboardPath);
+        }
+    };
 
     // Helper to check if path is active
     const isPathActive = (path: string) => pathname.includes(path);
@@ -114,12 +129,23 @@ export default function Navbar() {
     const isAutomationActive = isManualActive;
 
     return (
-        <nav className="bg-white dark:bg-gray-900 shadow-sm border-b border-gray-200 dark:border-gray-800 transition-colors duration-200 print:hidden">
+        <nav className="sticky top-0 z-40 sm:static bg-white/95 sm:bg-white dark:bg-gray-900/95 sm:dark:bg-gray-900 backdrop-blur-md sm:backdrop-blur-none shadow-sm border-b border-gray-200 dark:border-gray-800 transition-colors duration-200 print:hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between h-16">
-                    <div className="flex items-center min-w-0">
+                    <div className="flex items-center min-w-0 gap-1 sm:gap-0">
+                        {showMobileBack && (
+                            <button
+                                type="button"
+                                onClick={handleMobileBack}
+                                className="sm:hidden p-2 -ml-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 active:scale-95 transition-all"
+                                aria-label="Go back"
+                                title="Back"
+                            >
+                                <ArrowLeft className="h-5 w-5" />
+                            </button>
+                        )}
                         <Link
-                            href={getDashboardPath(roles)}
+                            href={dashboardPath}
                             className="flex-shrink-0 flex items-center gap-3 hover:opacity-80 transition-opacity"
                         >
                             <img src="/logo.png" alt="QA Review Logo" className="h-10 w-10" />
